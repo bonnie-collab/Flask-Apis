@@ -38,6 +38,21 @@ def simple_interest():
     return jsonify({"the principal is": simple_interest})
 
 
+@app.route("/api/simple_interest", methods=["POST"])
+def simple_interest():
+    if request.method == "POST":
+        p= request.form["p"]
+        r= request.method["r"]
+        t= request.method["t"]
+        simple_interest = float(p) * float(r) * float(t) / 100
+
+        return jsonify(,{"the simple interest is:" simple_interest})
+
+
+
+
+
+
 
 
 
