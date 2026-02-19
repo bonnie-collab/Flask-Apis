@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 import numpy as np
 
-data=np.random.normal(size=1000)
+data=sns. np.random.normal(size=1000)
 
 sns.kdeplot(data, fill = True, color="red", bw_adjust=0.5)
 
