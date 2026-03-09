@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nested Cards Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* ===========================
+           EXAMPLE 1: Basic Nested Card
+           =========================== */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .inner-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .inner-card:hover {
+            background: #f0f1f5;
+            border-left-color: #764ba2;
+        }
+
+        .inner-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .inner-card-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===========================
+           EXAMPLE 2: Multiple Nested Cards
+           =========================== */
+        .multi-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 6px;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .mini-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .mini-card-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .mini-card-label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        /* ===========================
+           EXAMPLE 3: Deep Nested Cards
+           =========================== */
+        .deep-nested {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .deep-nested .inner-card {
+            margin-top: 12px;
+            background: white;
+            border-left: 4px solid #764ba2;
+        }
+
+        .deep-nested .inner-card .inner-card {
+            background: #f0f1f5;
+            border-left-color: #667eea;
+            margin-left: 0;
+        }
+
+        /* ===========================
+           EXAMPLE 4: Card with Image & Nested Content
+           =========================== */
+        .card-with-image {
+            overflow: hidden;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            margin: -24px -24px 20px -24px;
+        }
+
+        .nested-features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: 700;
+        }
+
+        .feature-text {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* ===========================
+           EXAMPLE 5: Expandable Nested Card
+           =========================== */
+        .collapsible-card {
+            cursor: pointer;
+        }
+
+        .card-header-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .toggle-icon {
+            width: 24px;
+            height: 24px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .nested-content {
+            max-height: 1000px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .nested-content.collapsed {
+            max-height: 0;
+        }
+
+        /* ===========================
+           EXAMPLE 6: Trading Card Style
+           =========================== */
+        .trading-card {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .trading-card .card-title {
+            color: #ffd700;
+        }
+
+        .trading-card .inner-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #ffd700;
+            backdrop-filter: blur(10px);
+        }
+
+        .trading-card .inner-card-title {
+            color: white;
+        }
+
+        .trading-card .inner-card-content {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        /* ===========================
+           EXAMPLE 7: Dashboard Style
+           =========================== */
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: -24px -24px 20px -24px;
+        }
+
+        .dashboard-header h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            margin-top: 4px;
+        }
+
+        /* ===========================
+           EXAMPLE 8: Card with Tabs
+           =========================== */
+        .tabbed-card {
+            background: white;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: #999;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .nested-list {
+            list-style: none;
+        }
+
+        .nested-list li {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nested-list li:last-child {
+            border-bottom: none;
+        }
+
+        .list-item-label {
+            font-size: 13px;
+            color: #333;
+        }
+
+        .list-item-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Nested Cards Examples</h1>
+
+        <div class="cards-grid">
+            <!-- EXAMPLE 1: Basic Nested Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Basic Nested Card</div>
+                    <div class="card-subtitle">Simple example</div>
+                </div>
+                <p>This is the outer card content.</p>
+
+                <div class="inner-card">
+                    <div class="inner-card-title">Inner Card Title</div>
+                    <div class="inner-card-content">
+                        This is the nested card inside the outer card. You can add any content here.
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 2: Multiple Nested Cards -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Multiple Nested</div>
+                    <div class="card-subtitle">Multiple inner cards</div>
+                </div>
+
+                <div class="multi-inner">
+                    <div class="mini-card">
+                        <div class="mini-card-value">1,234</div>
+                        <div class="mini-card-label">Sales</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-card-value">$5.6K</div>
+                        <div class="mini-card-label">Revenue</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-card-value">89%</div>
+                        <div class="mini-card-label">Growth</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="mini-card-value">42</div>
+                        <div class="mini-card-label">Users</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 3: Deep Nested Cards -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Deep Nested</div>
+                    <div class="card-subtitle">Three levels deep</div>
+                </div>
+
+                <div class="deep-nested">
+                    <strong>Level 1 (Nested)</strong>
+                    <div class="inner-card">
+                        <div class="inner-card-title">Level 2 (Double Nested)</div>
+                        <div class="inner-card-content">
+                            Content at level 2
+                        </div>
+                        <div class="inner-card">
+                            <div class="inner-card-title">Level 3 (Triple Nested)</div>
+                            <div class="inner-card-content">
+                                Deep nested content
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 4: Card with Image & Nested Content -->
+            <div class="card card-with-image">
+                <div class="card-image">Image Placeholder</div>
+                <div class="card-header">
+                    <div class="card-title">Product Card</div>
+                    <div class="card-subtitle">With image and features</div>
+                </div>
+
+                <div class="nested-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">High quality materials</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">Fast delivery</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">Money back guarantee</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 5: Expandable Nested Card -->
+            <div class="card collapsible-card">
+                <div class="card-header card-header-toggle" onclick="toggleNested(event)">
+                    <div>
+                        <div class="card-title">Expandable Card</div>
+                        <div class="card-subtitle">Click to expand/collapse</div>
+                    </div>
+                    <div class="toggle-icon active">▼</div>
+                </div>
+
+                <div class="nested-content">
+                    <div class="inner-card">
+                        <div class="inner-card-title">Expandable Content</div>
+                        <div class="inner-card-content">
+                            This nested card can be expanded and collapsed. Click the header to toggle visibility.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 6: Trading Card Style -->
+            <div class="card trading-card">
+                <div class="card-header">
+                    <div class="card-title">Gold Trading</div>
+                    <div class="card-subtitle">Live Market Data</div>
+                </div>
+
+                <div class="inner-card">
+                    <div class="inner-card-title">Current Price</div>
+                    <div class="inner-card-content">
+                        $2,045.50 per ounce
+                    </div>
+                    <div class="price-badge">+2.5%</div>
+                </div>
+
+                <div class="inner-card" style="margin-top: 12px;">
+                    <div class="inner-card-title">24h Change</div>
+                    <div class="inner-card-content">
+                        High: $2,050 | Low: $2,030
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 7: Dashboard Style -->
+            <div class="card dashboard-card">
+                <div class="dashboard-header">
+                    <h3>Dashboard Summary</h3>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Total Users</div>
+                        <div class="stat-value">2,543</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Active Now</div>
+                        <div class="stat-value">1,234</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Revenue</div>
+                        <div class="stat-value">$45.6K</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Growth</div>
+                        <div class="stat-value">+23%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXAMPLE 8: Card with Tabs -->
+            <div class="card tabbed-card">
+                <div class="card-header">
+                    <div class="card-title">Tabbed Nested Card</div>
+                    <div class="card-subtitle">Multiple sections</div>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(event, 'tab1')">Overview</div>
+                    <div class="tab" onclick="switchTab(event, 'tab2')">Details</div>
+                    <div class="tab" onclick="switchTab(event, 'tab3')">Settings</div>
+                </div>
+
+                <div id="tab1" class="tab-content active">
+                    <ul class="nested-list">
+                        <li>
+                            <span class="list-item-label">Status</span>
+                            <span class="list-item-value">Active</span>
+                        </li>
+                        <li>
+                            <span class="list-item-label">Created</span>
+                            <span class="list-item-value">2026-02-24</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="tab2" class="tab-content">
+                    <ul class="nested-list">
+                        <li>
+                            <span class="list-item-label">ID</span>
+                            <span class="list-item-value">#12345</span>
+                        </li>
+                        <li>
+                            <span class="list-item-label">Type</span>
+                            <span class="list-item-value">Premium</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="tab3" class="tab-content">
+                    <ul class="nested-list">
+                        <li>
+                            <span class="list-item-label">Notifications</span>
+                            <span class="list-item-value">On</span>
+                        </li>
+                        <li>
+                            <span class="list-item-label">Privacy</span>
+                            <span class="list-item-value">Public</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleNested(event) {
+            const card = event.currentTarget.closest('.card');
+            const content = card.querySelector('.nested-content');
+            const icon = card.querySelector('.toggle-icon');
+
+            content.classList.toggle('collapsed');
+            icon.classList.toggle('active');
+        }
+
+        function switchTab(event, tabName) {
+            const card = event.target.closest('.card');
+            
+            // Hide all tabs
+            card.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            card.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            card.querySelector(`#${tabName}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
